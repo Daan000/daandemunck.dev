@@ -6,8 +6,8 @@
 
     let history = $state<HistoryEntry[]>([]);
 
-    function handleSubmit(command: string){
-        const result = parseCommand(command);
+    function handleSubmit(input_string: string){
+        const result = parseCommand(input_string);
         if (result.type === 'clear') {
             history = [];
             return;
