@@ -6,6 +6,4 @@ export interface HistoryEntry {
 	input: string;
 	output: string[];
 }
-export type ParseResult =
-	| { type: 'entry'; entry: HistoryEntry }
-	| { type: 'clear' };
+export type ParseResult = { type: 'entry'; entry: HistoryEntry } | { type: 'clear' };
