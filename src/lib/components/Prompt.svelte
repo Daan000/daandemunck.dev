@@ -19,6 +19,9 @@
 	});
 
 	function handleWindowClick(event: MouseEvent) {
+		if (window.getSelection()?.toString()) {
+			return;
+		}
 		if (
 			event.target instanceof Element &&
 			event.target.closest('textarea, input, button, a, select')
