@@ -1,0 +1,23 @@
+:root {
+	--font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas;
+	--bg: #0b0f14;
+	--text: #d8e3ee;
+	--accent: #7ee787;
+
+	--selection-bg: color-mix(in srgb, var(--accent) 50%, transparent);
+	--selection-text: #fff;
+
+	font-family: var(--font-mono),monospace;
+	color-scheme: dark;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+}
+
+::selection {
+	background: var(--selection-bg);
+	color: var(--selection-text);
+}
