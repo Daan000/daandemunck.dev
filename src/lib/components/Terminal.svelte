@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import Prompt from '#lib/components/Prompt.svelte';
 	import PromptContext from '#lib/components/PromptContext.svelte';
 	import type { HistoryEntry } from '#lib/commands/types.ts';
@@ -7,10 +8,9 @@
 	let history = $state<HistoryEntry[]>([]);
 	let screen = $state<HTMLElement | null>(null);
 
-	function scrollToBottom() {
-		requestAnimationFrame(() => {
-			if (screen) screen.scrollTop = screen.scrollHeight;
-		});
+	async function scrollToBottom() {
+		await tick();
+		if (screen) screen.scrollTop = screen.scrollHeight;
 	}
 
 	function handleSubmit(input_string: string) {
@@ -20,7 +20,7 @@
 			return;
 		}
 		history.push(result.entry);
-		scrollToBottom();
+		void scrollToBottom();
 	}
 </script>
 

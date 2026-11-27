@@ -32,6 +32,7 @@
 			rows="1"
 			autocomplete="off"
 			autocapitalize="off"
+			autocorrect="off"
 			spellcheck="false"></textarea>
 </PromptContext>
 
