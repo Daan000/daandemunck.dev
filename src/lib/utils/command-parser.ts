@@ -1,9 +1,9 @@
 import type { ParseResult } from '#lib/commands/types.ts';
 import { commands, commandMap } from '#lib/commands/index.ts';
-import about from '#lib/data/about.json'
+import about from '#lib/data/about.json';
 
 export function parseCommand(input: string): ParseResult {
-	const name= input.trim().split(/\s+/)[0] ?? '';
+	const name = input.trim().split(/\s+/)[0] ?? '';
 	const command = commandMap[name] ?? {
 		name,
 		description: `Command not found: ${name}`
@@ -21,7 +21,7 @@ export function parseCommand(input: string): ParseResult {
 			return { type: 'clear' };
 
 		case 'about':
-			output = about.bio
+			output = about.bio;
 			break;
 
 		default:

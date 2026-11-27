@@ -10,7 +10,8 @@
 
 	function handleWindowClick(event: MouseEvent) {
 		const target = event.target as Element;
-		if (window.getSelection()?.toString() || target.closest('textarea, input, button, a, select')) return;
+		if (window.getSelection()?.toString() || target.closest('textarea, input, button, a, select'))
+			return;
 		inputEl?.focus();
 	}
 
@@ -26,14 +27,14 @@
 
 <PromptContext>
 	<textarea
-			bind:this={inputEl}
-			bind:value={input}
-			onkeydown={handleKeydown}
-			rows="1"
-			autocomplete="off"
-			autocapitalize="off"
-			autocorrect="off"
-			spellcheck="false"></textarea>
+		bind:this={inputEl}
+		bind:value={input}
+		onkeydown={handleKeydown}
+		rows="1"
+		autocomplete="off"
+		autocapitalize="off"
+		autocorrect="off"
+		spellcheck="false"></textarea>
 </PromptContext>
 
 <style>

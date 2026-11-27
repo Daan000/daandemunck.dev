@@ -46,7 +46,8 @@
 		box-sizing: border-box;
 	}
 
-	.entry-text, p {
+	.entry-text,
+	p {
 		white-space: pre-wrap;
 		overflow-wrap: anywhere;
 	}

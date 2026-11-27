@@ -7,7 +7,7 @@
 	--selection-bg: color-mix(in srgb, var(--accent) 50%, transparent);
 	--selection-text: #fff;
 
-	font-family: var(--font-mono),monospace;
+	font-family: var(--font-mono), monospace;
 	color-scheme: dark;
 }
 
