@@ -1,48 +1,24 @@
 <script lang="ts">
-	import { tick } from 'svelte';
 	import PromptContext from './PromptContext.svelte';
 
-	let input = $state('');
-	let inputEl = $state<HTMLTextAreaElement | null>(null);
 	let { onsubmit }: { onsubmit: (command: string) => void } = $props();
 
-	function resize(el: HTMLTextAreaElement) {
-		el.style.height = 'auto';
-		el.style.height = `${el.scrollHeight}px`;
-	}
+	let input = $state('');
+	let inputEl = $state<HTMLTextAreaElement>();
 
-	$effect(() => {
-		const el = inputEl;
-		if (!el) return;
-		el.focus();
-		resize(el);
-	});
+	$effect(() => inputEl?.focus());
 
 	function handleWindowClick(event: MouseEvent) {
-		if (window.getSelection()?.toString()) {
-			return;
-		}
-		if (
-			event.target instanceof Element &&
-			event.target.closest('textarea, input, button, a, select')
-		) {
-			return;
-		}
+		const target = event.target as Element;
+		if (window.getSelection()?.toString() || target.closest('textarea, input, button, a, select')) return;
 		inputEl?.focus();
 	}
 
-	function handleInput(event: Event) {
-		resize(event.currentTarget as HTMLTextAreaElement);
-	}
-
-	async function handleKeydown(e: KeyboardEvent) {
-		if (e.key === 'Enter') {
-			e.preventDefault();
-			onsubmit(input);
-			input = '';
-			await tick();
-			if (inputEl) resize(inputEl);
-		}
+	function handleKeydown(e: KeyboardEvent) {
+		if (e.key !== 'Enter') return;
+		e.preventDefault();
+		onsubmit(input);
+		input = '';
 	}
 </script>
 
@@ -50,14 +26,13 @@
 
 <PromptContext>
 	<textarea
-		bind:this={inputEl}
-		rows="1"
-		autocomplete="off"
-		autocapitalize="off"
-		spellcheck="false"
-		bind:value={input}
-		oninput={handleInput}
-		onkeydown={handleKeydown}></textarea>
+			bind:this={inputEl}
+			bind:value={input}
+			onkeydown={handleKeydown}
+			rows="1"
+			autocomplete="off"
+			autocapitalize="off"
+			spellcheck="false"></textarea>
 </PromptContext>
 
 <style>
@@ -70,8 +45,8 @@
 		color: inherit;
 		font: inherit;
 		resize: none;
-		overflow: hidden;
 		outline: 0;
+		field-sizing: content;
 		caret-color: var(--accent);
 	}
 </style>
