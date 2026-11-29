@@ -1,11 +1,15 @@
 <script lang="ts">
-	import { tick } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import Prompt from '#lib/components/Prompt.svelte';
 	import PromptContext from '#lib/components/PromptContext.svelte';
 	import { parseCommand, type HistoryEntry } from '#lib/utils/command-parser.ts';
 
+	const welcomeCommand = 'welcome';
+
 	let history = $state<HistoryEntry[]>([]);
 	let screen = $state<HTMLElement | null>(null);
+	let typed = $state('');
+	let animating = $state(true);
 
 	async function scrollToBottom() {
 		await tick();
@@ -21,6 +25,35 @@
 		history.push(result.entry);
 		void scrollToBottom();
 	}
+
+	onMount(() => {
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			handleSubmit(welcomeCommand);
+			animating = false;
+			return;
+		}
+
+		let cancelled = false;
+		const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+		async function animate() {
+			for (let i = 1; i <= welcomeCommand.length; i++) {
+				await delay(90);
+				if (cancelled) return;
+				typed = welcomeCommand.slice(0, i);
+			}
+			await delay(350);
+			if (cancelled) return;
+			handleSubmit(welcomeCommand);
+			animating = false;
+		}
+
+		void animate();
+
+		return () => {
+			cancelled = true;
+		};
+	});
 </script>
 
 <section class="screen" bind:this={screen}>
@@ -34,7 +67,13 @@
 			{/each}
 		</div>
 	{/each}
-	<Prompt onsubmit={handleSubmit} />
+	{#if animating}
+		<PromptContext>
+			<span class="entry-text">{typed}<span class="cursor">▋</span></span>
+		</PromptContext>
+	{:else}
+		<Prompt onsubmit={handleSubmit} />
+	{/if}
 </section>
 
 <style>
@@ -53,5 +92,16 @@
 
 	p {
 		margin: 0 0 0 1ch;
+	}
+
+	.cursor {
+		color: var(--accent);
+		animation: blink 1s step-end infinite;
+	}
+
+	@keyframes blink {
+		50% {
+			opacity: 0;
+		}
 	}
 </style>

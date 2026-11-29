@@ -1,5 +1,6 @@
 import { commands, commandMap } from '#lib/commands/index.ts';
 import about from '#lib/data/about.json';
+import welcome from '#lib/data/welcome.json';
 
 export interface HistoryEntry {
 	input: string;
@@ -28,6 +29,10 @@ export function parseCommand(input: string): ParseResult {
 
 		case 'about':
 			output = about.bio;
+			break;
+
+		case 'welcome':
+			output = [...welcome.art, ' ', ...welcome.message];
 			break;
 
 		default:
