@@ -1,6 +1,12 @@
-import type { ParseResult } from '#lib/commands/types.ts';
 import { commands, commandMap } from '#lib/commands/index.ts';
 import about from '#lib/data/about.json';
+
+export interface HistoryEntry {
+	input: string;
+	output: string[];
+}
+
+export type ParseResult = { type: 'entry'; entry: HistoryEntry } | { type: 'clear' };
 
 export function parseCommand(input: string): ParseResult {
 	const name = input.trim().split(/\s+/)[0] ?? '';

@@ -2,8 +2,7 @@
 	import { tick } from 'svelte';
 	import Prompt from '#lib/components/Prompt.svelte';
 	import PromptContext from '#lib/components/PromptContext.svelte';
-	import type { HistoryEntry } from '#lib/commands/types.ts';
-	import { parseCommand } from '#lib/utils/command-parser.ts';
+	import { parseCommand, type HistoryEntry } from '#lib/utils/command-parser.ts';
 
 	let history = $state<HistoryEntry[]>([]);
 	let screen = $state<HTMLElement | null>(null);
