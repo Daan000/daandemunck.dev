@@ -11,7 +11,7 @@ export type ParseResult = { type: 'entry'; entry: HistoryEntry } | { type: 'clea
 
 export function parseCommand(input: string): ParseResult {
 	const name = input.trim().split(/\s+/)[0] ?? '';
-	const command = commandMap[name] ?? {
+	const command = commandMap.get(name) ?? {
 		name,
 		description: `Command not found: ${name}`
 	};

@@ -5,6 +5,4 @@ import welcome from './welcome';
 
 export const commands: Command[] = [about, clear, welcome];
 
-export const commandMap: Record<string, Command> = Object.fromEntries(
-	commands.map((c) => [c.name, c])
-);
+export const commandMap: Map<string, Command> = new Map(commands.map((c) => [c.name, c]));
