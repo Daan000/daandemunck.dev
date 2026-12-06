@@ -1,8 +1,17 @@
 import type { Command } from './types';
 import clear from './clear';
 import about from './about';
-import help from './help';
 import welcome from './welcome';
+
+// Defined here rather than in its own file because it needs the full command list.
+const help: Command = {
+	name: 'help',
+	description: 'Lists the available commands.',
+	run: () => ({
+		type: 'output',
+		output: ['Available commands:', ...commands.map((c) => `${c.name}: ${c.description}`)]
+	})
+};
 
 export const commands: Command[] = [about, clear, help, welcome];
 
