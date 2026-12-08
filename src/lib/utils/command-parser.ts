@@ -11,7 +11,7 @@ export function parseCommand(input: string): ParseResult {
 	const name = input.trim().split(/\s+/)[0] ?? '';
 	if (name === '') return { type: 'entry', entry: { input, output: [] } };
 
-	const command = commandMap.get(name);
+	const command = commandMap.get(name.toLowerCase());
 	if (!command) return { type: 'entry', entry: { input, output: [`Command not found: ${name}`] } };
 
 	const result = command.run();
