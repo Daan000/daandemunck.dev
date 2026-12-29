@@ -63,7 +63,16 @@
 				<span class="entry-text">{line.input}</span>
 			</PromptContext>
 			{#each line.output as output, j (j)}
-				<p>{output}</p>
+				{#if typeof output === 'string'}
+					<p>{output}</p>
+				{:else}
+					<p>
+						{output.label}:
+						<a href={output.href} target="_blank" rel="external noopener noreferrer">
+							{output.href}
+						</a>
+					</p>
+				{/if}
 			{/each}
 		</div>
 	{/each}
@@ -92,6 +101,10 @@
 
 	p {
 		margin: 0 0 0 1ch;
+	}
+
+	a {
+		color: var(--accent);
 	}
 
 	.cursor {
