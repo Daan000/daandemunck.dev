@@ -7,6 +7,7 @@
 	const welcomeCommand = 'welcome';
 
 	let history = $state<HistoryEntry[]>([]);
+	let commandHistory = $state<string[]>([]);
 	let screen = $state<HTMLElement | null>(null);
 	let typed = $state('');
 	let animating = $state(true);
@@ -17,6 +18,9 @@
 	}
 
 	function handleSubmit(input_string: string) {
+		if (input_string.trim() !== '' && input_string !== commandHistory.at(-1)) {
+			commandHistory.push(input_string);
+		}
 		const result = parseCommand(input_string);
 		if (result.type === 'clear') {
 			history = [];
@@ -81,7 +85,7 @@
 			<span class="entry-text">{typed}<span class="cursor">▋</span></span>
 		</PromptContext>
 	{:else}
-		<Prompt onsubmit={handleSubmit} />
+		<Prompt onsubmit={handleSubmit} {commandHistory} />
 	{/if}
 </section>
 

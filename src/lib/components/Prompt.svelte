@@ -1,9 +1,14 @@
 <script lang="ts">
 	import PromptContext from './PromptContext.svelte';
 
-	let { onsubmit }: { onsubmit: (command: string) => void } = $props();
+	let {
+		onsubmit,
+		commandHistory
+	}: { onsubmit: (command: string) => void; commandHistory: string[] } = $props();
 
 	let input = $state('');
+	let historyOffset = 0;
+	let draft = '';
 	let inputEl = $state<HTMLTextAreaElement>();
 
 	$effect(() => inputEl?.focus());
@@ -15,11 +20,27 @@
 		inputEl?.focus();
 	}
 
+	function navigateHistory(step: 1 | -1) {
+		const next = historyOffset + step;
+		if (next < 0 || next > commandHistory.length) return;
+		if (historyOffset === 0) draft = input;
+		historyOffset = next;
+		input = next === 0 ? draft : commandHistory[commandHistory.length - next];
+	}
+
 	function handleKeydown(e: KeyboardEvent) {
+		if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+			if (e.isComposing || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
+			e.preventDefault();
+			navigateHistory(e.key === 'ArrowUp' ? 1 : -1);
+			return;
+		}
 		if (e.key !== 'Enter') return;
 		e.preventDefault();
 		onsubmit(input);
 		input = '';
+		historyOffset = 0;
+		draft = '';
 	}
 </script>
 
