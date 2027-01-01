@@ -67,16 +67,21 @@
 				<span class="entry-text">{line.input}</span>
 			</PromptContext>
 			{#each line.output as output, j (j)}
-				{#if typeof output === 'string'}
-					<p>{output}</p>
-				{:else}
-					<p>
-						{output.label}:
-						<a href={output.href} target="_blank" rel="external noopener noreferrer">
-							{output.href}
-						</a>
-					</p>
-				{/if}
+				<p>
+					{#each typeof output === 'string' ? [output] : output as segment, k (k)}
+						{#if typeof segment === 'string'}
+							{segment}
+						{:else if 'command' in segment}
+							<button onclick={() => handleSubmit(segment.command)}>
+								{segment.command}
+							</button>
+						{:else}
+							<a href={segment.href} target="_blank" rel="external noopener noreferrer">
+								{segment.href}
+							</a>
+						{/if}
+					{/each}
+				</p>
 			{/each}
 		</div>
 	{/each}
@@ -107,8 +112,18 @@
 		margin: 0 0 0 1ch;
 	}
 
-	a {
+	a,
+	button {
 		color: var(--accent);
+	}
+
+	button {
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		text-decoration: underline;
+		cursor: pointer;
 	}
 
 	.cursor {

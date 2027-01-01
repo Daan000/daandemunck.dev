@@ -7,5 +7,8 @@
 		" `·.¸ `·  ¸.·´\\`·¸)",
 		"     `\\\\´´\\¸.·´ "
 	],
-	"message": ["Welcome to daandemunck.dev!", "Type 'help' to see what you can do here."]
+	"message": [
+		"Welcome to daandemunck.dev!",
+		["Type '", { "command": "help" }, "' to see what you can do here."]
+	]
 }

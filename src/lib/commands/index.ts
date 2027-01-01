@@ -10,7 +10,10 @@ const help: Command = {
 	description: 'Lists the available commands.',
 	run: () => ({
 		type: 'output',
-		output: ['Available commands:', ...commands.map((c) => `${c.name}: ${c.description}`)]
+		output: [
+			'Available commands:',
+			...commands.map((c) => [{ command: c.name }, `: ${c.description}`])
+		]
 	})
 };
 

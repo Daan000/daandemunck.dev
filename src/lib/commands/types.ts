@@ -1,9 +1,14 @@
-export interface LinkLine {
-	label: string;
+export interface LinkSegment {
 	href: string;
 }
 
-export type OutputLine = string | LinkLine;
+export interface CommandSegment {
+	command: string;
+}
+
+export type Segment = string | LinkSegment | CommandSegment;
+
+export type OutputLine = string | Segment[];
 
 export type CommandResult = { type: 'output'; output: OutputLine[] } | { type: 'clear' };
 

@@ -15,8 +15,7 @@
 
 	function handleWindowClick(event: MouseEvent) {
 		const target = event.target as Element;
-		if (window.getSelection()?.toString() || target.closest('textarea, input, button, a, select'))
-			return;
+		if (window.getSelection()?.toString() || target.closest('textarea, input, a, select')) return;
 		inputEl?.focus();
 	}
 
