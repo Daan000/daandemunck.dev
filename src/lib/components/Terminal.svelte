@@ -2,7 +2,8 @@
 	import { onMount, tick } from 'svelte';
 	import Prompt from '#lib/components/Prompt.svelte';
 	import PromptContext from '#lib/components/PromptContext.svelte';
-	import { parseCommand, type HistoryEntry } from '#lib/utils/command-parser.ts';
+	import { parseCommand } from '#lib/utils/command-parser.ts';
+	import type { HistoryEntry } from '#lib/types.ts';
 
 	const welcomeCommand = 'welcome';
 

@@ -17,3 +17,8 @@ export interface Command {
 	description: string;
 	run: () => CommandResult;
 }
+
+export interface HistoryEntry {
+	input: string;
+	output: OutputLine[];
+}

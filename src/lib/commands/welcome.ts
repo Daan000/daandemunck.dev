@@ -1,4 +1,4 @@
-import type { Command } from './types';
+import type { Command } from '#lib/types.ts';
 import data from '#lib/data/welcome.json';
 
 const welcome: Command = {

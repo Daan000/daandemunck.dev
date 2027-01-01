@@ -1,10 +1,5 @@
 import { commandMap } from '#lib/commands/index.ts';
-import type { OutputLine } from '#lib/commands/types.ts';
-
-export interface HistoryEntry {
-	input: string;
-	output: OutputLine[];
-}
+import type { HistoryEntry } from '#lib/types.ts';
 
 export type ParseResult = { type: 'entry'; entry: HistoryEntry } | { type: 'clear' };
 
