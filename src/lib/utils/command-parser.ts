@@ -8,7 +8,21 @@ export function parseCommand(input: string): ParseResult {
 	if (name === '') return { type: 'entry', entry: { input, output: [] } };
 
 	const command = commandMap.get(name.toLowerCase());
-	if (!command) return { type: 'entry', entry: { input, output: [`Command not found: ${name}`] } };
+	if (!command) {
+		return {
+			type: 'entry',
+			entry: {
+				input,
+				output: [
+					[
+						`Command not found: ${name}. Type '`,
+						{ command: 'help' },
+						"' to see what you can do here."
+					]
+				]
+			}
+		};
+	}
 
 	const result = command.run();
 	if (result.type === 'clear') return { type: 'clear' };
